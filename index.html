@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAISLOVE 2026 | SMP Islam YPI 2 Metro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="video-container">
+        <video autoplay muted loop playsinline class="bg-video">
+            <source src="bg.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div> 
+    </div>
+
+    <div class="logo-watermark-center">
+        <img src="logo.png" alt="Watermark">
+    </div>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-top">
+                <div class="header-text">
+                    <span class="badge">RAMADAN KAREEM 1447 H</span>
+                    <h1>PAISLOVE <span> 2026</span></h1>
+                    <p>SMP Islam YPI 2 Metro</p>
+                </div>
+                <div class="header-logo">
+                    <img src="logo.png" alt="Logo Sekolah">
+                </div>
+            </div>
+        </header>
+
+        <main class="form-wrapper">
+            <div class="form-card-glass">
+                <form id="ramadhanForm">
+                    <div class="form-section">
+                        <label class="section-label"><img src="user.svg" class="svg-custom"> Identitas Siswa</label>
+                        <input type="text" id="nama" placeholder="Nama Lengkap" class="glass-input" required>
+                        <div class="grid-2">
+                            <input type="text" id="kelas" placeholder="Kelas" class="glass-input" required>
+                            <select id="gender" class="glass-input" required>
+                                <option value="" disabled selected>L/P</option>
+                                <option value="L">Laki-Laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <label class="section-label"><img src="masjid.svg" class="svg-custom"> Ibadah & Puasa</label>
+                        <div class="grid-2">
+                            <input type="number" id="hariKe" placeholder="Puasa Hari Ke-" class="glass-input" required>
+                            <select id="statusPuasa" class="glass-input" required>
+                                <option value="" disabled selected>Status Puasa?</option>
+                                <option value="Iya">Iya, Alhamdulillah</option>
+                                <option value="Tidak">Tidak / Berhalangan</option>
+                            </select>
+                        </div>
+                        <p class="label-hint">Checklist Shalat:</p>
+                        <div class="chips-container">
+                            <input type="checkbox" id="s1" class="shalat-check"><label for="s1">Subuh</label>
+                            <input type="checkbox" id="s2" class="shalat-check"><label for="s2">Dzuhur</label>
+                            <input type="checkbox" id="s3" class="shalat-check"><label for="s3">Ashar</label>
+                            <input type="checkbox" id="s4" class="shalat-check"><label for="s4">Maghrib</label>
+                            <input type="checkbox" id="s5" class="shalat-check"><label for="s5">Isya</label>
+                            <input type="checkbox" id="s6" class="shalat-check"><label for="s6">Tarawih</label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <label class="section-label"><img src="book.svg" class="svg-custom"> Tadarus & Mengaji</label>
+                        <input type="text" id="quranSurah" placeholder="Nama Surah / Jilid / Juz" class="glass-input">
+                        <div class="grid-2">
+                            <input type="text" id="ayatDari" placeholder="Ayat Dari" class="glass-input">
+                            <input type="text" id="ayatSampai" placeholder="Sampai Ayat" class="glass-input">
+                        </div>
+                        <select id="metodeNgaji" class="glass-input">
+                            <option value="" disabled selected>Metode Mengaji</option>
+                            <option value="Membaca">Membaca (Bin-Nadzor)</option>
+                            <option value="Hafalan">Hafalan (Tahfidz)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-section">
+                        <label class="section-label"><img src="tt.svg" class="svg-custom"> Kebaikan Hari Ini</label>
+                        <textarea id="sosial" placeholder="Sedekah, infak, bantu orang tua, dll..." rows="2" class="glass-input"></textarea>
+                    </div>
+
+                    <div class="form-section">
+                        <label class="section-label"><img src="book.svg" class="svg-custom"> Kajian Ramadan</label>
+                        <input type="text" id="penyaji" placeholder="Penyaji Materi" class="glass-input">
+                        <input type="text" id="tema" placeholder="Tema Kajian" class="glass-input">
+                        <textarea id="ringkasan" placeholder="Ringkasan materi..." rows="3" class="glass-input"></textarea>
+                    </div>
+
+                    <div class="form-section">
+                        <label class="section-label"><img src="tt.svg" class="svg-custom"> Tanda Tangan Orang Tua</label>
+                        <div class="canvas-container"><canvas id="signaturePad"></canvas></div>
+                        <button type="button" class="btn-clear" onclick="clearSign()">Hapus & Ulangi</button>
+                    </div>
+
+                    <button type="submit" class="btn-submit-gold">KIRIM LAPORAN SEKARANG</button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

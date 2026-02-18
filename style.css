@@ -1,0 +1,316 @@
+/* =========================================
+   1. VARIABEL & RESET
+   ========================================= */
+:root {
+    --gold: #d4af37;
+    --dark-green: #0a2d0d;
+    --white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --input-bg: rgba(255, 255, 255, 0.96);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    background-color: var(--dark-green);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   2. BACKGROUND & OVERLAY
+   ========================================= */
+.video-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -2;
+}
+
+.bg-video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: -1;
+}
+
+/* =========================================
+   3. HEADER & LOGO (BIGGER & BOLDER)
+   ========================================= */
+.app-container {
+    width: 100%;
+    max-width: 500px; /* Gue lebarin dikit biar lebih lega */
+    padding: 40px 20px;
+    z-index: 2;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px; /* Jarak ke form lebih pas */
+    width: 100%;
+    gap: 15px;
+}
+
+.header-text {
+    flex: 1;
+}
+
+.header-text h1 {
+    color: var(--white);
+    font-size: 2.2rem; /* UKURAN JUDUL DITINGKATKAN */
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.header-text h1 span {
+    color: var(--gold);
+}
+
+.header-text p {
+    color: var(--white);
+    opacity: 0.9;
+    font-size: 1rem; /* UKURAN SUB-JUDUL DITINGKATKAN */
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+.badge {
+    background: var(--gold);
+    color: var(--dark-green);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem; /* BADGE JUGA LEBIH JELAS */
+    font-weight: 800;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.header-logo img {
+    width: 100px; /* LOGO DIBESARKAN (Tadinya 75px/80px) */
+    height: 100px;
+    border-radius: 15px;
+    border: 2px solid var(--gold);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    object-fit: contain;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.header-logo img:hover {
+    transform: scale(1.05); /* Efek zoom dikit pas disentuh */
+}
+
+/* =========================================
+   4. FORM CARD & SECTIONS
+   ========================================= */
+.form-card-glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.form-section {
+    margin-bottom: 28px;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.svg-custom {
+    width: 20px;
+    height: 20px;
+    /* Filter Kuning Gold */
+    filter: invert(74%) sepia(50%) saturate(542%) hue-rotate(5deg) brightness(95%) contrast(89%);
+}
+
+/* =========================================
+   5. INPUTS (CLEAN & READABLE)
+   ========================================= */
+.glass-input {
+    width: 100%;
+    background: var(--input-bg) !important;
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: #1a1a1a !important;
+    margin-bottom: 12px;
+    outline: none;
+    font-size: 0.95rem;
+    font-weight: 500; /* Tidak terlalu tebal */
+    transition: all 0.3s ease;
+}
+
+.glass-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.glass-input::placeholder {
+    color: #888;
+    font-weight: 400;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+textarea.glass-input {
+    resize: none;
+    line-height: 1.5;
+}
+
+/* =========================================
+   6. CHECKLIST & CHIPS
+   ========================================= */
+.label-hint {
+    color: var(--white);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    font-weight: 500;
+    display: block;
+}
+
+.chips-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.chips-container input { display: none; }
+
+.chips-container label {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 8px;
+    padding: 12px 5px;
+    color: var(--white);
+    font-size: 0.75rem;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chips-container input:checked + label {
+    background: var(--gold);
+    color: var(--dark-green);
+    border-color: var(--gold);
+    font-weight: 700;
+}
+
+/* =========================================
+   7. SIGNATURE PAD
+   ========================================= */
+.canvas-container {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 2px solid var(--gold);
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+#signaturePad {
+    width: 100%;
+    height: 160px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.btn-clear {
+    background: none;
+    border: none;
+    color: #ffa4a4;
+    width: 100%;
+    padding: 10px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+/* =========================================
+   8. SUBMIT BUTTON
+   ========================================= */
+.btn-submit-gold {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #d4af37, #f1c40f);
+    color: var(--dark-green);
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-submit-gold:active {
+    transform: scale(0.97);
+}
+
+.btn-submit-gold:disabled {
+    background: #888;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   9. WATERMARK (CENTERED - CLEAN LOOK)
+   ========================================= */
+.logo-watermark-center {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Benar-benar di tengah layar */
+    width: 80%; /* Ukuran diperbesar sedikit biar gagah */
+    opacity: 0.05; /* Sangat samar agar tidak menutupi teks form */
+    z-index: -1; /* Di bawah form, di atas video */
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-watermark-center img {
+    width: 100%;
+    max-width: 500px; /* Batas maksimal biar nggak kegedean di tablet/PC */
+    object-fit: contain;
+    filter: grayscale(100%); /* Bikin logo jadi hitam putih biar lebih masuk ke tema */
+}
